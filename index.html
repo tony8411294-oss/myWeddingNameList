@@ -99,6 +99,7 @@
     .table-scroll {
       overflow: auto;
       max-height: calc(100vh - 155px);
+      max-height: calc(100dvh - 155px);
       min-height: 100px;
       background: #fff;
       border: 1px solid var(--line);
@@ -185,7 +186,7 @@
     .message.error { color: var(--red); }
 
     @media (max-width: 680px) {
-      .page { width: calc(100% - 12px); padding: 7px 0 14px; }
+      .page { width: calc(100% - 12px); padding: 7px 0 calc(32px + env(safe-area-inset-bottom)); }
       h1 { font-size: 1rem; }
       .load-time { font-size: .64rem; }
       .stats { gap: 3px; margin-bottom: 5px; }
@@ -194,7 +195,12 @@
       .stat-value { font-size: .75rem; }
       .toolbar { padding: 4px; }
       input[type="search"] { min-height: 30px; }
-      .table-scroll { max-height: calc(100vh - 125px); }
+      .table-scroll {
+        max-height: none;
+        overflow-x: auto;
+        overflow-y: visible;
+        overscroll-behavior: auto;
+      }
       table { min-width: 640px; font-size: .7rem; }
       th, td { padding: 2px 4px; }
       .stack-line.secondary { font-size: .64rem; }
@@ -208,7 +214,7 @@
   <main class="page">
     <header class="page-header">
       <div class="title-row">
-        <h1>寰&amp;璇婚禮賓客明細 (2027/3/28)</h1>
+        <h1>寰&amp;璇台北婚禮賓客明細</h1>
         <span class="load-time" id="load-time" aria-live="polite">讀取中…</span>
       </div>
     </header>
